@@ -1,18 +1,17 @@
 {
-  "name": "سبورة رياضيات",
-  "short_name": "سبورة",
-  "description": "سبورة رياضيات للسبورة الذكية: قلم وأشكال وأدوات هندسية ورسم دوال وحل معادلات خطوة بخطوة",
+  "name": "MathBoard Pro — سبورة رياضيات",
+  "short_name": "MathBoard",
+  "description": "سبورة رياضيات ذكية للمعلمين: كتابة، معادلات LaTeX، رسم دوال، أدوات هندسية، وحفظ تلقائي.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0a1020",
-  "theme_color": "#0a1020",
+  "background_color": "#ffffff",
+  "theme_color": "#0f1420",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
