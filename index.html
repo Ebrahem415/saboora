@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="calm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -298,6 +298,130 @@ input[type=range]{width:100%;accent-color:var(--accent);height:22px}
   .brand .bname{display:none}
   .hint{display:none}
 }
+
+/* ================= v3 design overhaul ================= */
+/* Themes: calm (default), chalk (dark board), paper (warm) */
+:root{
+  --chrome:#ffffff;
+  --chrome-2:#f4f6fa;
+  --chrome-line:#e3e7ef;
+  --chrome-ink:#1b2130;
+  --chrome-muted:#6b7280;
+  --accent:#4f46e5;
+  --accent-ink:#ffffff;
+  --accent-soft:#eceafd;
+  --r:16px;
+  --r-lg:22px;
+  --topbar-h:68px;
+  --btn:52px;
+}
+html[data-theme="chalk"]{
+  --bg:#0d1117;
+  --chrome:#151b23;
+  --chrome-2:#1d2530;
+  --chrome-line:#2a3441;
+  --chrome-ink:#e8eef6;
+  --chrome-muted:#93a1b3;
+  --surface:#151b23;
+  --surface-2:#1d2530;
+  --ink:#e8eef6;
+  --muted:#93a1b3;
+  --line:#2a3441;
+  --accent:#2fbf9b;
+  --accent-ink:#05201a;
+  --accent-soft:#123028;
+  --shadow:0 12px 34px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.35);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+}
+html[data-theme="paper"]{
+  --bg:#efe9dd;
+  --chrome:#fffdf8;
+  --chrome-2:#f4efe4;
+  --chrome-line:#e4dccb;
+  --chrome-ink:#2b2620;
+  --chrome-muted:#8a8071;
+  --surface:#fffdf8;
+  --surface-2:#f4efe4;
+  --ink:#2b2620;
+  --muted:#8a8071;
+  --line:#e4dccb;
+  --accent:#b4532a;
+  --accent-ink:#fffaf4;
+  --accent-soft:#f7e6dc;
+}
+html[data-theme="chalk"] body{background:var(--bg)}
+html[data-theme="chalk"] #topbar{background:rgba(21,27,35,.94)}
+html[data-theme="chalk"] .pagesbar{background:rgba(21,27,35,.95)}
+html[data-theme="paper"] #topbar{background:rgba(255,253,248,.95)}
+
+/* --- top bar: taller, grouped, labelled --- */
+#topbar{height:var(--topbar-h);padding:0 16px;gap:12px;background:var(--chrome);border-bottom:1px solid var(--chrome-line);color:var(--chrome-ink)}
+.brand .logo{width:38px;height:38px;border-radius:12px;font-size:20px;background:linear-gradient(140deg,var(--accent),color-mix(in srgb,var(--accent) 55%, #ffffff))}
+.brand .bname{font-size:17px;font-weight:800}
+.tb-group{background:var(--chrome-2);border-radius:14px;padding:4px;gap:4px}
+.ibtn{width:46px;height:46px;border-radius:12px;color:var(--chrome-ink)}
+.ibtn:hover{background:color-mix(in srgb,var(--chrome-ink) 8%, transparent)}
+.ibtn.on{background:var(--accent);color:var(--accent-ink)}
+.zval{height:42px;min-width:64px;font-size:15px;color:var(--chrome-ink)}
+.seg{gap:2px}
+.segbtn{height:42px;padding:0 14px;border-radius:11px;font-size:13.5px;font-weight:700;color:var(--chrome-muted)}
+.segbtn:hover{background:color-mix(in srgb,var(--chrome-ink) 7%, transparent)}
+.segbtn.on{background:var(--accent);color:var(--accent-ink)}
+
+/* --- side rail: big finger targets with Arabic labels --- */
+#toolbar{
+  inset-inline-start:14px;gap:4px;padding:10px;border-radius:24px;
+  background:var(--chrome);border:1px solid var(--chrome-line);box-shadow:var(--shadow);
+  max-height:calc(100% - 32px);
+}
+.toolbtn{
+  width:98px;height:68px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--chrome-ink);
+}
+.toolbtn .ic{width:27px;height:27px}
+.toolbtn .tlbl{font-size:11px;font-weight:700;line-height:1.15;text-align:center;letter-spacing:0;max-width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toolbtn:hover{background:var(--chrome-2)}
+.toolbtn.on{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 35%, transparent)}
+.toolbtn .dot{inset-inline-end:10px;bottom:10px;width:11px;height:11px;border-color:var(--chrome)}
+.rail-sep{height:2px;margin:6px 8px;background:var(--chrome-line)}
+
+/* --- panels: wider, larger controls --- */
+.panel{background:var(--chrome);border:1px solid var(--chrome-line);box-shadow:var(--shadow);border-radius:20px}
+.panel-head{font-size:16px;font-weight:800;padding:14px 16px}
+.panel-body{padding:16px;gap:16px}
+.panel-body input[type=text],.panel-body input[type=number],.panel-body textarea{
+  height:46px;border-radius:12px;border:1px solid var(--chrome-line);background:var(--chrome-2);
+  color:var(--chrome-ink);padding:0 14px;font-size:15px;
+}
+.panel-body textarea{height:96px;padding:12px 14px}
+.panel-body .btn{height:46px;border-radius:12px;font-size:14.5px;font-weight:700}
+.panel-body .chip{height:42px;min-width:42px;border-radius:12px}
+.flyout{background:var(--chrome);border:1px solid var(--chrome-line);border-radius:16px;box-shadow:var(--shadow);padding:10px}
+.flyout .row .toolbtn{width:64px;height:58px}
+
+/* --- bottom page strip --- */
+.pagesbar{border-radius:18px;padding:8px;gap:8px;border:1px solid var(--chrome-line);box-shadow:var(--shadow-sm)}
+.pagechip{min-width:46px;height:44px;font-size:15px;border-radius:12px}
+.pagechip.add{font-size:22px}
+
+/* --- misc chrome --- */
+.hint{border-radius:999px;background:var(--chrome);border:1px solid var(--chrome-line);color:var(--chrome-muted);font-size:13.5px;padding:8px 16px;box-shadow:var(--shadow-sm)}
+.selbar{background:var(--chrome);border:1px solid var(--chrome-line);border-radius:16px}
+.selbar .ibtn{width:42px;height:42px}
+.instrbar{background:var(--chrome);border:1px solid var(--chrome-line);border-radius:14px}
+.instrbar .btn{height:42px;padding:0 16px;font-size:14px;border-radius:10px}
+.ctxmenu{background:var(--chrome);border:1px solid var(--chrome-line);border-radius:16px}
+.ctxmenu button{font-size:14.5px;padding:11px 14px;border-radius:10px}
+
+/* narrow screens: rail collapses to icons only */
+@media (max-width:820px){
+  :root{--topbar-h:58px}
+  .toolbtn{width:52px;height:52px}
+  .toolbtn .tlbl{display:none}
+  #toolbar{padding:8px;gap:2px}
+  .brand .bname{display:none}
+  .segbtn{padding:0 10px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -366,6 +490,11 @@ input[type=range]{width:100%;accent-color:var(--accent);height:22px}
     <button class="ibtn" id="btnImport" data-i18n-title="act.import"><svg class="ic"><use href="#i-upload"/></svg></button>
   </div>
   <div class="spacer"></div>
+  <div class="tb-group seg" id="themeSeg" role="group" aria-label="المظهر">
+    <button class="segbtn on" data-theme="calm">هادئ</button>
+    <button class="segbtn" data-theme="chalk">سبورة</button>
+    <button class="segbtn" data-theme="paper">ورقي</button>
+  </div>
   <div class="tb-group">
     <button class="ibtn" id="btnCalc" data-i18n-title="act.calc"><svg class="ic"><use href="#i-calc"/></svg></button>
     <button class="ibtn" id="btnFull" data-i18n-title="act.fullscreen"><svg class="ic"><use href="#i-full"/></svg></button>
@@ -649,11 +778,11 @@ const ar = {
   'tool.eraser': 'ممحاة',
   'tool.text': 'كتابة',
   'tool.shape': 'أشكال',
-  'tool.latex': 'معادلة LaTeX',
+  'tool.latex': 'معادلة',
   'tool.graph': 'رسم دالة',
-  'tool.instruments': 'أدوات هندسية',
-  'tool.pan': 'تحريك اللوحة',
-  'tool.axes': 'محاور الإحداثيات',
+  'tool.instruments': 'أدوات',
+  'tool.pan': 'تحريك',
+  'tool.axes': 'محاور',
 
   'act.undo': 'تراجع (Ctrl+Z)',
   'act.redo': 'إعادة (Ctrl+Y)',
@@ -1252,11 +1381,12 @@ function ensureLatex() {
   let pending = false;
   page().objects.forEach(o => {
     if (o.t !== 'latex') return;
-    const rec = latexImg(o.tex, o.size || 26, o.color || '#141922');
+    const ink = latexInk(o, page().bg === 'chalk');
+    const rec = latexImg(o.tex, o.size || 26, ink);
     if (rec) { o._w = rec.w; o._h = rec.h; }
     else {
       pending = true;
-      rasterizeLatex(o.tex, o.size || 26, o.color || '#141922').then(rec2 => {
+      rasterizeLatex(o.tex, o.size || 26, ink).then(rec2 => {
         if (rec2) { o._w = rec2.w; o._h = rec2.h; draw(); }
       });
     }
@@ -1394,7 +1524,7 @@ function drawObj(o, dark, ghost) {
     case 'stroke': drawStroke(o, dark); break;
     case 'shape': drawShape(o, dark); break;
     case 'text': drawText(o, dark); break;
-    case 'latex': drawLatexObj(o); break;
+    case 'latex': drawLatexObj(o, dark); break;
     case 'graph': drawGraph(o, dark); break;
     case 'instr': drawInstr(o, dark); break;
   }
@@ -1504,8 +1634,15 @@ function drawText(o, dark) {
   ctx.restore();
 }
 
-function drawLatexObj(o) {
-  const rec = latexImg(o.tex, o.size || 26, o.color || '#141922');
+const DARK_INK = ['#141922', '#1f2937', '#000000', '#111827'];
+function latexInk(o, dark) {
+  const ink = o.color || '#141922';
+  return (dark && DARK_INK.includes(String(ink).toLowerCase())) ? '#eef6f2' : ink;
+}
+
+function drawLatexObj(o, dark) {
+  const ink = latexInk(o, dark);
+  const rec = latexImg(o.tex, o.size || 26, ink);
   if (!rec) {
     const [x, y] = w2s(o.x, o.y);
     ctx.save();
@@ -2141,14 +2278,6 @@ function onDown(e) {
     return;
   }
 
-  /* ---- graph ---- */
-  if (tool === 'graph') {
-    P.shape = { t: 'shape', id: uid(), kind: 'rect', x1: wx, y1: wy, x2: wx, y2: wy, color: '#5b57e0', w: 1, dash: true };
-    MODE = { kind: 'graphRect' };
-    draw();
-    return;
-  }
-
   /* ---- select ---- */
   const sel = S.sel.map(byId).filter(o => o && !o.hidden);
   if (sel.length) {
@@ -2227,12 +2356,6 @@ function onMove(e) {
       draw();
       return;
     }
-    case 'graphRect': {
-      if (!P.shape) return;
-      P.shape.x2 = wx; P.shape.y2 = wy;
-      draw();
-      return;
-    }
     case 'erase': {
       if (pixelErase(wx, wy, MODE.r)) { save(); draw(); }
       return;
@@ -2280,7 +2403,6 @@ function onMove(e) {
         const copy = JSON.parse(JSON.stringify(data));
         xformObj(copy, (x, y) => [ax + (x - ax) * sx, ay + (y - ay) * sy]);
         if (copy.size) copy.size = Math.max(6, (data.size || 26) * Math.max(0.3, (Math.abs(sx) + Math.abs(sy)) / 2));
-        if (copy.t === 'graph') { copy.w = Math.max(80, data.w * Math.abs(sx)); copy.h = Math.max(80, data.h * Math.abs(sy)); }
         if (copy.t === 'instr' && data.r) copy.r = Math.max(40, data.r * Math.abs((sx + sy) / 2));
         if (copy.t === 'instr' && data.len) copy.len = Math.max(120, data.len * Math.abs(sx));
         Object.assign(o, copy);
@@ -2336,21 +2458,6 @@ function onUp(e) {
     const w = Math.abs(P.shape.x2 - P.shape.x1), h = Math.abs(P.shape.y2 - P.shape.y1);
     if (w > 3 || h > 3) { pushUndo(); addObject(P.shape); select([P.shape.id]); }
     P.shape = null;
-  } else if (kind === 'graphRect' && P.shape) {
-    const s = P.shape;
-    const w = Math.abs(s.x2 - s.x1), h = Math.abs(s.y2 - s.y1);
-    P.shape = null;
-    if (w > 60 && h > 60) {
-      pushUndo();
-      const o = addObject({
-        t: 'graph', id: uid(),
-        x: Math.min(s.x1, s.x2), y: Math.min(s.y1, s.y2), w, h,
-        expr: 'x^2', implicit: false, params: {},
-        xmin: -10, xmax: 10, ymin: -6, ymax: 6, color: '#1f2937',
-      });
-      select([o.id]);
-      fire('editGraph', o.id);
-    }
   } else if (kind === 'marquee' && P.marquee) {
     const r = P.marquee;
     P.marquee = null;
@@ -2372,7 +2479,6 @@ function onDblClick(e) {
   if (!o) return;
   if (o.t === 'text') fire('editText', o.id);
   else if (o.t === 'latex') fire('editLatex', o.id);
-  else if (o.t === 'graph') fire('editGraph', o.id);
 }
 
 /* ---------- pinch ---------- */
@@ -2541,99 +2647,6 @@ function buildLatexPanel(body, editId) {
 function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 /* =============== function plotter panel =============== */
-function buildGraphPanel(body, objId) {
-  const o = byId(objId);
-  if (!o) { body.innerHTML = `<div class="empty">اختار رسم دالة الأول</div>`; return; }
-  body.innerHTML = `
-    <div class="fld">
-      <label>${t('panel.graph')}</label>
-      <input type="text" id="gExpr" class="ltr" value="${escapeHtml(o.expr)}" spellcheck="false">
-      <label class="hintline"><input type="checkbox" id="gImpl" ${o.implicit ? 'checked' : ''}> ${t('panel.graphImplicit')}</label>
-    </div>
-    <div class="fld">
-      <span class="lbl">${t('panel.params')}</span>
-      <div id="gParams" class="panel-body tight" style="padding:0;gap:8px"></div>
-    </div>
-    <div class="fld grid2">
-      <label class="kv"><span class="k">${t('graph.xmin')}</span><input type="number" id="gxmin" class="ltr" value="${o.xmin}" step="1"></label>
-      <label class="kv"><span class="k">${t('graph.xmax')}</span><input type="number" id="gxmax" class="ltr" value="${o.xmax}" step="1"></label>
-      <label class="kv"><span class="k">${t('graph.ymin')}</span><input type="number" id="gymin" class="ltr" value="${o.ymin}" step="1"></label>
-      <label class="kv"><span class="k">${t('graph.ymax')}</span><input type="number" id="gymax" class="ltr" value="${o.ymax}" step="1"></label>
-    </div>
-    <button class="btn ghost block" id="gFit">ملاءمة تلقائية للمحاور</button>
-    <button class="btn danger block" id="gDel">${t('act.delete')}</button>
-  `;
-  const expr = $('#gExpr', body), impl = $('#gImpl', body), pbox = $('#gParams', body);
-  let comp = null;
-
-  function rebuildParams() {
-    pbox.innerHTML = '';
-    const names = comp ? paramNames(comp, ['x', 'y']) : [];
-    if (!names.length) {
-      pbox.innerHTML = `<div class="hintline">${t('panel.noParams')}</div>`;
-      return;
-    }
-    names.forEach(nm => {
-      if (o.params[nm] == null) o.params[nm] = 1;
-      const wrap = document.createElement('div');
-      wrap.className = 'fld';
-      wrap.innerHTML = `<label class="kv"><span class="k" style="direction:ltr">${nm}</span>
-        <input type="range" min="-5" max="5" step="0.1" value="${o.params[nm]}" data-p="${nm}">
-        <span class="badge" data-v="${nm}">${fmt(o.params[nm], 1)}</span></label>`;
-      const range = $('input', wrap);
-      range.oninput = () => {
-        o.params[nm] = +range.value;
-        $(`[data-v="${nm}"]`, wrap).textContent = fmt(o.params[nm], 1);
-        draw();
-      };
-      range.onchange = () => save();
-      pbox.appendChild(wrap);
-    });
-  }
-
-  function recompile() {
-    try {
-      comp = o.implicit ? compileEquation(o.expr) : compile(o.expr);
-      o._fn = null;
-      o._src = null;
-      rebuildParams();
-      draw(); save();
-    } catch (e) {
-      pbox.innerHTML = `<div class="hintline" style="color:#dc4038">${t('err.graph')}</div>`;
-    }
-  }
-  expr.addEventListener('input', () => { o.expr = expr.value; clearTimeout(expr._t); expr._t = setTimeout(recompile, 260); });
-  impl.addEventListener('change', () => { o.implicit = impl.checked; recompile(); });
-  ['xmin', 'xmax', 'ymin', 'ymax'].forEach(k => {
-    const el = $('#' + ({ xmin: 'gxmin', xmax: 'gxmax', ymin: 'gymin', ymax: 'gymax' }[k]), body);
-    el.oninput = () => { o[k] = +el.value || 0; draw(); };
-    el.onchange = () => save();
-  });
-  $('#gFit', body).onclick = () => {
-    try {
-      const f = compile(o.expr);
-      let lo = 1e9, hi = -1e9;
-      for (let i = 0; i <= 400; i++) {
-        const x = o.xmin + (o.xmax - o.xmin) * i / 400;
-        const y = f({ x, ...o.params });
-        if (isFinite(y)) { lo = Math.min(lo, y); hi = Math.max(hi, y); }
-      }
-      if (lo < hi) {
-        const pad = Math.max(1, (hi - lo) * 0.15);
-        o.ymin = +(lo - pad).toFixed(2); o.ymax = +(hi + pad).toFixed(2);
-        $('#gymin', body).value = o.ymin; $('#gymax', body).value = o.ymax;
-        draw(); save();
-      }
-    } catch (e) { }
-  };
-  $('#gDel', body).onclick = () => {
-    pushUndo();
-    page().objects = page().objects.filter(x => x.id !== o.id);
-    S.sel = []; save(); draw(); fire('closePanel');
-  };
-  recompile();
-}
-
 /* =============== scientific calculator =============== */
 const KEYS = [
   ['sin', 'fn'], ['cos', 'fn'], ['tan', 'fn'], ['DEL', 'del'], ['AC', 'del'],
@@ -2962,16 +2975,15 @@ function announce(msg) {
 
 /* ---------------- tools ---------------- */
 const TOOLS = [
-  { k: 'select', icon: 'i-cursor', key: 'v' },
-  { k: 'pen', icon: 'i-pen', key: 'p', panel: 'pen' },
-  { k: 'eraser', icon: 'i-eraser', key: 'e', panel: 'eraser' },
-  { k: 'text', icon: 'i-text', key: 't' },
-  { k: 'shape', icon: 'i-shapes', key: 's', panel: 'shape' },
-  { k: 'latex', icon: 'i-sigma', key: 'l', panel: 'latex' },
-  { k: 'graph', icon: 'i-graph', key: 'g', panel: 'graph' },
-  { k: 'instruments', icon: 'i-ruler', key: 'i', flyout: 'instr' },
-  { k: 'axes', icon: 'i-axes', action: 'axes' },
-  { k: 'pan', icon: 'i-hand', key: 'h' },
+  { k: 'select', icon: 'i-cursor', key: 'v', label: 'tool.select' },
+  { k: 'pen', icon: 'i-pen', key: 'p', panel: 'pen', label: 'tool.pen' },
+  { k: 'eraser', icon: 'i-eraser', key: 'e', panel: 'eraser', label: 'tool.eraser' },
+  { k: 'text', icon: 'i-text', key: 't', label: 'tool.text' },
+  { k: 'shape', icon: 'i-shapes', key: 's', panel: 'shape', label: 'tool.shape' },
+  { k: 'latex', icon: 'i-sigma', key: 'l', panel: 'latex', label: 'tool.latex' },
+  { k: 'instruments', icon: 'i-ruler', key: 'i', flyout: 'instr', label: 'tool.instruments' },
+  { k: 'axes', icon: 'i-axes', action: 'axes', label: 'tool.axes' },
+  { k: 'pan', icon: 'i-hand', key: 'h', label: 'tool.pan' },
 ];
 const SUB = {
   pen: [
@@ -2998,6 +3010,7 @@ function buildToolbar() {
     b.title = t('tool.' + tool.k);
     b.setAttribute('aria-label', t('tool.' + tool.k));
     b.innerHTML = `<svg class="ic"><use href="#${tool.icon}"/></svg>` +
+      (tool.label ? `<span class="tlbl">${t(tool.label)}</span>` : '') +
       (tool.flyout ? `<span class="caret"></span>` : '') +
       (tool.k === 'pen' ? `<span class="dot" id="penDot"></span>` : '');
     b.onclick = () => activateTool(tool, b);
@@ -3089,7 +3102,7 @@ function closeFlyout() {
 /* ---------------- side panel ---------------- */
 const PANEL_TITLE = {
   pen: 'panel.pen', eraser: 'panel.eraser', shape: 'panel.shape', latex: 'panel.latex',
-  graph: 'panel.graph', instruments: 'panel.instruments', pages: 'panel.pages', bg: 'panel.bg',
+  instruments: 'panel.instruments', pages: 'panel.pages', bg: 'panel.bg',
 };
 function openPanel(key, arg) {
   const panel = $('#panel');
@@ -3104,7 +3117,6 @@ function openPanel(key, arg) {
   else if (key === 'eraser') buildEraserPanel(body);
   else if (key === 'shape') buildShapePanel(body);
   else if (key === 'latex') buildLatexPanel(body, arg);
-  else if (key === 'graph') buildGraphPanel(body, arg || S.sel[0]);
   else if (key === 'instruments') buildInstrumentsPanel(body);
   else if (key === 'pages') buildPagesPanel(body);
   else if (key === 'bg') buildBgPanel(body);
@@ -3594,7 +3606,6 @@ function editSelected() {
   if (!o) return;
   if (o.t === 'text') startTextEdit(o.id);
   else if (o.t === 'latex') openPanel('latex', o.id);
-  else if (o.t === 'graph') openPanel('graph', o.id);
   else toast(t('hint.select'));
 }
 
@@ -3604,7 +3615,7 @@ function hint() {
   const map = {
     select: 'hint.select', pen: 'hint.pen', pencil: 'hint.pen', highlighter: 'hint.pen',
     eraser: 'hint.eraser', shape: 'hint.shape', text: 'hint.text', latex: 'hint.latex',
-    graph: 'hint.graph', pan: 'hint.pan',
+    pan: 'hint.pan',
   };
   const k = map[S.tool] || (['ruler', 'prot', 'compass', 'setsquare'].includes(S.tool) ? 'hint.instr' : 'hint.generic');
   el.textContent = t(k);
@@ -3703,7 +3714,7 @@ function bindKeys() {
     if (e.key === '-') { zoomBy(1 / 1.2); return; }
     if (e.key === '0') { zoomFit(); return; }
 
-    const map = { v: 'select', p: 'pen', e: 'eraser', t: 'text', s: 'shape', l: 'latex', g: 'graph', h: 'pan', i: 'instruments' };
+    const map = { v: 'select', p: 'pen', e: 'eraser', t: 'text', s: 'shape', l: 'latex', h: 'pan', i: 'instruments' };
     const k = e.key.toLowerCase();
     if (map[k]) {
       e.preventDefault();
@@ -3720,12 +3731,41 @@ function bindKeys() {
 }
 
 function labelOf(o) {
-  const names = { stroke: 'خط', shape: 'شكل', text: 'نص', latex: 'معادلة', graph: 'رسم دالة', instr: 'أداة' };
+  const names = { stroke: 'خط', shape: 'شكل', text: 'نص', latex: 'معادلة', instr: 'أداة' };
   return names[o.t] || 'عنصر';
+}
+
+/* ---------------- theme ---------------- */
+const THEMES = ['calm', 'chalk', 'paper'];
+function applyTheme(name) {
+  const th = THEMES.includes(name) ? name : 'calm';
+  const prev = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', th);
+  S.theme = th;
+  // a dark chrome needs a dark board, and back again
+  try {
+    const pg = page();
+    if (th === 'chalk' && pg.bg !== 'chalk') {
+      S._lightBg = pg.bg || 'grid';
+      pg.bg = 'chalk';
+    } else if (th !== 'chalk' && pg.bg === 'chalk' && prev === 'chalk') {
+      pg.bg = S._lightBg || 'grid';
+    }
+  } catch (e) { }
+  try { localStorage.setItem('mbp.theme', th); } catch (e) { }
+  $$('#themeSeg .segbtn').forEach(b => b.classList.toggle('on', b.dataset.theme === th));
+  draw();
+}
+function initTheme() {
+  let saved = 'calm';
+  try { saved = localStorage.getItem('mbp.theme') || 'calm'; } catch (e) { }
+  applyTheme(saved);
+  $$('#themeSeg .segbtn').forEach(b => { b.onclick = () => applyTheme(b.dataset.theme); });
 }
 
 /* ---------------- wiring ---------------- */
 function wireTopbar() {
+  initTheme();
   $('#btnUndo').onclick = () => fire('undoKey', 'undo');
   $('#btnRedo').onclick = () => fire('undoKey', 'redo');
   $('#btnZoomIn').onclick = () => zoomBy(1.2);
