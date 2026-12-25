@@ -723,6 +723,10 @@ const ar = {
   'panel.params': 'المعاملات (اسحب لتغيير القيمة)',
   'panel.noParams': 'مفيش معاملات في الدالة، استخدم حروف زي a أو b أو k.',
   'panel.graphImplicit': 'دالة ضمنية (فيها x و y)',
+  'graph.xmin': 'أدنى x',
+  'graph.xmax': 'أقصى x',
+  'graph.ymin': 'أدنى y',
+  'graph.ymax': 'أقصى y',
   'panel.instruments': 'الأدوات الهندسية',
   'panel.instrHint': 'اختار الأداة، وبتنزل على اللوحة. اسحبها من نصها للتحريك، ومن المقبض للفّها.',
   'panel.bg': 'خلفية الصفحة',
@@ -1358,16 +1362,17 @@ function drawBackground(dark) {
     ctx.font = '600 11px Cairo, sans-serif';
     ctx.direction = 'ltr'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     const labStep = step * (step * c.z < 70 ? 2 : 1);
+    const unit = step || 1; // one grid square = 1 unit
     for (let x = Math.ceil(c.x / labStep) * labStep; x < x1; x += labStep) {
       if (Math.abs(x) < 1e-6) continue;
       const [sx] = w2s(x, 0);
-      ctx.fillText(String(Math.round(x)), sx, clamp(oy + 4, 2, VH - 16));
+      ctx.fillText(String(Math.round(x / unit)), sx, clamp(oy + 4, 2, VH - 16));
     }
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     for (let y = Math.ceil(c.y / labStep) * labStep; y < y1; y += labStep) {
       if (Math.abs(y) < 1e-6) continue;
       const [, sy] = w2s(0, y);
-      ctx.fillText(String(Math.round(-y)), clamp(ox - 6, 24, VW - 2), sy);
+      ctx.fillText(String(Math.round(-y / unit)), clamp(ox - 6, 24, VW - 2), sy);
     }
   }
   ctx.restore();
@@ -2550,10 +2555,10 @@ function buildGraphPanel(body, objId) {
       <div id="gParams" class="panel-body tight" style="padding:0;gap:8px"></div>
     </div>
     <div class="fld grid2">
-      <label class="kv"><span class="k">x min</span><input type="number" id="gxmin" class="ltr" value="${o.xmin}" step="1"></label>
-      <label class="kv"><span class="k">x max</span><input type="number" id="gxmax" class="ltr" value="${o.xmax}" step="1"></label>
-      <label class="kv"><span class="k">y min</span><input type="number" id="gymin" class="ltr" value="${o.ymin}" step="1"></label>
-      <label class="kv"><span class="k">y max</span><input type="number" id="gymax" class="ltr" value="${o.ymax}" step="1"></label>
+      <label class="kv"><span class="k">${t('graph.xmin')}</span><input type="number" id="gxmin" class="ltr" value="${o.xmin}" step="1"></label>
+      <label class="kv"><span class="k">${t('graph.xmax')}</span><input type="number" id="gxmax" class="ltr" value="${o.xmax}" step="1"></label>
+      <label class="kv"><span class="k">${t('graph.ymin')}</span><input type="number" id="gymin" class="ltr" value="${o.ymin}" step="1"></label>
+      <label class="kv"><span class="k">${t('graph.ymax')}</span><input type="number" id="gymax" class="ltr" value="${o.ymax}" step="1"></label>
     </div>
     <button class="btn ghost block" id="gFit">ملاءمة تلقائية للمحاور</button>
     <button class="btn danger block" id="gDel">${t('act.delete')}</button>
